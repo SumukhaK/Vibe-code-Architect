@@ -92,10 +92,10 @@ GitKeeper comes in. The template works fine without it.
 
 This template and [GitKeeper](https://github.com/SumukhaK/GitKeeper) come from the same
 idea. The template sets the **rules**. GitKeeper, a small Windows desktop companion (a fox
-that lives on your screen), is being built to run the **relay** so the owner only reads and
-decides. This is the plan from its [PRD](https://github.com/SumukhaK/GitKeeper/blob/main/docs/PRD.md):
+that lives on your screen), runs the **relay** so the owner only reads and decides. This is
+the shipped contract from its [PRD](https://github.com/SumukhaK/GitKeeper/blob/main/docs/PRD.md):
 
-| Loop step | What GitKeeper will do | What stays human |
+| Loop step | What GitKeeper does | What stays human |
 | --- | --- | --- |
 | PR raised, CI green | Notices it and tells you a review is waiting | — |
 | Review | One click copies the review packet (issue, diff, CI, proof, `prompts/review.md`) | You paste it to the reviewer and judge the answer |
@@ -103,17 +103,18 @@ decides. This is the plan from its [PRD](https://github.com/SumukhaK/GitKeeper/b
 | Changes requested | Prepares `prompts/changes.md` for the worker, same branch; stops after 3 rounds | — |
 | CI red | Hands the failure to the worker to fix, max 3 tries | — |
 | Approved | Shows "ready to merge" | **You click Merge** |
-| After merge | Shows the next open issue with its task prompt, then sleeps | — |
+| After merge | Shows the next open issue with its task prompt | **You press Start builder** for one task |
+| Builder | Claims one task, creates one branch, runs one worker, opens one PR with `Closes #N` and Verification, then stops | **You confirm Start and merge** |
 
-It will never call a model by itself or merge, so the reviewer's usage stays under your
-control. Everything it relies on is the template's contract: the PR template, the issue
-forms, the prompts and the fixed verdict format. Any repo generated from this template works
-with it.
+A model runs only from an owner action: autopilot explicitly on, or **Start builder**
+confirmed. The builder never merges, never pushes the default branch, and never edits
+docs/status or guardrails. Everything it relies on is the template's contract: the PR
+template, the issue forms, the prompts and the fixed verdict format. Any repo generated from
+this template works with it.
 
-> **Status:** in development (pre-alpha). The relay above is designed, not shipped yet;
-> worker execution is still switched off.
-> I re-scoped it after building too much of it the hard way. That lesson is a big part of
-> why this template exists.
+> **Status:** pre-alpha, running. The relay, autopilot and owner-triggered builder are
+> shipped on GitKeeper's `develop`; `main` is the release branch. One task becomes one
+> branch and one PR, then the builder stops.
 
 ## What you get
 
