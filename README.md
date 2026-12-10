@@ -164,6 +164,14 @@ gh repo create --private --source . --push     # or create it on github.com and 
 bash tools/protect_main.sh                       # PRs only, checks required
 ```
 
+> **SHA-1 or SHA-256?** GitHub now offers SHA-256 repositories (public preview). The hash
+> algorithm is fixed when the repo is created and can't be changed later. The commands above make
+> a SHA-1 repo, which every tool supports. For SHA-256, create the empty repo on github.com with
+> SHA-256 selected, then `git init -b main --object-format=sha256` locally and push to it. The
+> generated workflows use `actions/checkout@v7`, which supports both (SHA-256 since v6.0.3). Check
+> your editor and Git tools first: VS Code before 1.150, GitKraken and libgit2-based tools may not
+> open SHA-256 repos yet, and any script you add should accept 40- and 64-character commit IDs.
+
 ### By tech stack
 
 <details open>
